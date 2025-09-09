@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语词汇测试 - 外国人汉语水平评估</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #e52d27;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 24px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: #e52d27;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .option.selected {
+            background: #e52d27;
+            color: white;
+            border-color: #b31217;
+        }
+        
+        .option h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .option p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #e52d27 0%, #b31217 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 45, 39, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e52d27;
+            color: #e52d27;
+        }
+        
+        .btn-outline:hover {
+            background: #f8f9fa;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .choices {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .choice {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .choice:hover {
+            background: #e9ecef;
+        }
+        
+        .choice.selected {
+            background: #e52d27;
+            color: white;
+            border-color: #b31217;
+        }
+        
+        .result-card {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .score {
+            font-size: 72px;
+            font-weight: 700;
+            color: #e52d27;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #e52d27 0%, #b31217 100%);
+            border-radius: 6px;
+            transition: width 0.5s;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e52d27;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .feedback {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .feedback-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feedback-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+        
+        .correct {
+            color: #28a745;
+        }
+        
+        .incorrect {
+            color: #e52d27;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .options {
+                flex-direction: column;
+            }
+            
+            .option {
+                width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-language"></i>
+                <span>汉语词汇测试</span>
+            </div>
+            <div class="subtitle">外国人汉语水平评估工具</div>
+        </header>
+        
+        <div class="main-content">
+            <!-- 欢迎界面 -->
+            <div id="welcome-screen" class="section">
+                <h2>欢迎使用汉语词汇测试</h2>
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        <span>关于本测试</span>
+                    </div>
+                    <p>本测试旨在评估您的汉语词汇掌握情况，帮助您了解自己的汉语水平。测试包含多种题型，覆盖HSK1-6级词汇。</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-cog"></i>
+                        <span>测试设置</span>
+                    </div>
+                    <p>请选择测试难度：</p>
+                    <div class="options">
+                        <div class="option" data-level="1">
+                            <h3>HSK 1级</h3>
+                            <p>初学者水平</p>
+                        </div>
+                        <div class="option" data-level="2">
+                            <h3>HSK 2级</h3>
+                            <p>基础水平</p>
+                        </div>
+                        <div class="option" data-level="3">
+                            <h3>HSK 3级</h3>
+                            <p>中级水平</p>
+                        </div>
+                        <div class="option" data-level="4">
+                            <h3>HSK 4级</h3>
+                            <p>中高级水平</p>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 20px;">请选择测试题量：</p>
+                    <div class="options">
+                        <div class="option" data-length="5">
+                            <h3>5题</h3>
+                            <p>快速测试</p>
+                        </div>
+                        <div class="option" data-length="10">
+                            <h3>10题</h3>
+                            <p>标准测试</p>
+                        </div>
+                        <div class="option" data-length="20">
+                            <h3>20题</h3>
+                            <p>全面测试</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="btn">
+                    <i class="fas fa-play"></i> 开始测试
+                </button>
+            </div>
+            
+            <!-- 测试界面 -->
+            <div id="test-screen" class="section hidden">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-tasks"></i>
+                        <span>词汇测试 <span id="progress">1/10</span></span>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text" id="question-text">
+                            请选择与"苹果"意思相同的词语：
+                        </div>
+                        <div class="choices">
+                            <div class="choice" data-choice="A">A. Apple</div>
+                            <div class="choice" data-choice="B">B. Banana</div>
+                            <div class="choice" data-choice="C">C. Orange</div>
+                            <div class="choice" data-choice="D">D. Pear</div>
+                        </div>
+                    </div>
+                    
+                    <button id="next-btn" class="btn">
+                        <i class="fas fa-arrow-right"></i> 下一题
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 结果界面 -->
+            <div id="result-screen" class="section hidden">
+                <div class="card result-card">
+                    <div class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>测试结果</span>
+                    </div>
+                    
+                    <div class="score">85%</div>
+                    <p>您的汉语词汇掌握情况</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">答对题数</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">答错题数</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">HSK 3</div>
+                            <div class="stat-label">推荐级别</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feedback">
+                    <div class="feedback-title">
+                        <i class="fas fa-lightbulb"></i> 学习建议
+                    </div>
+                    <p>根据您的测试结果，我们建议：</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>重点复习HSK 3级词汇</li>
+                        <li>每天学习10个新词汇</li>
+                        <li>多阅读中文短文增强理解</li>
+                        <li>尝试用中文写日记</li>
+                    </ul>
+                </div>
+                
+                <button id="restart-btn" class="btn btn-outline">
+                    <i class="fas fa-redo"></i> 重新测试
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>汉语词汇测试小程序 © 2023 | 帮助外国人评估汉语水平</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面元素
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const testScreen = document.getElementById('test-screen');
+            const resultScreen = document.getElementById('result-screen');
+            const startBtn = document.getElementById('start-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const progressText = document.getElementById('progress');
+            const questionText = document.getElementById('question-text');
+            const choices = document.querySelectorAll('.choice');
+            
+            // 测试数据
+            const testData = [
+                {
+                    question: "请选择与'苹果'意思相同的词语：",
+                    options: ["Apple", "Banana", "Orange", "Pear"],
+                    answer: "A"
+                },
+                {
+                    question: "'图书馆'的正确英文翻译是：",
+                    options: ["Supermarket", "Library", "Hospital", "School"],
+                    answer: "B"
+                },
+                {
+                    question: "选择正确的词语填空：我喜欢__音乐。",
+                    options: ["听", "看", "吃", "喝"],
+                    answer: "A"
+                },
+                {
+                    question: "'朋友'的反义词是：",
+                    options: ["家人", "同学", "敌人", "老师"],
+                    answer: "C"
+                },
+                {
+                    question: "下列哪个词语与'美丽'意思最接近？",
+                    options: ["漂亮", "聪明", "高大", "快乐"],
+                    answer: "A"
+                }
+            ];
+            
+            // 当前测试状态
+            let currentQuestion = 0;
+            let userAnswers = [];
+            let selectedLevel = "2";
+            let testLength = "10";
+            
+            // 设置选项选择
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除同组其他选项的选中状态
+                    const group = this.parentElement;
+                    group.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 选中当前选项
+                    this.classList.add('selected');
+                    
+                    // 保存选择
+                    if (this.dataset.level) {
+                        selectedLevel = this.dataset.level;
+                    } else if (this.dataset.length) {
+                        testLength = this.dataset.length;
+                    }
+                });
+            });
+            
+            // 开始测试
+            startBtn.addEventListener('click', function() {
+                welcomeScreen.classList.add('hidden');
+                testScreen.classList.remove('hidden');
+                loadQuestion(currentQuestion);
+            });
+            
+            // 下一题
+            nextBtn.addEventListener('click', function() {
+                // 保存答案
+                const selectedChoice = document.querySelector('.choice.selected');
+                if (selectedChoice) {
+                    userAnswers.push({
+                        question: currentQuestion,
+                        answer: selectedChoice.dataset.choice
+                    });
+                    
+                    // 移动到下一题或显示结果
+                    currentQuestion++;
+                    if (currentQuestion < testData.length) {
+                        loadQuestion(currentQuestion);
+                    } else {
+                        showResults();
+                    }
+                } else {
+                    alert('请选择一个答案！');
+                }
+            });
+            
+            // 重新测试
+            restartBtn.addEventListener('click', function() {
+                resultScreen.classList.add('hidden');
+                welcomeScreen.classList.remove('hidden');
+                currentQuestion = 0;
+                userAnswers = [];
+            });
+            
+            // 选择题
+            choices.forEach(choice => {
+                choice.addEventListener('click', function() {
+                    // 移除同组其他选项的选中状态
+                    const group = this.parentElement;
+                    group.querySelectorAll('.choice').forEach(ch => {
+                        ch.classList.remove('selected');
+                    });
+                    
+                    // 选中当前选项
+                    this.classList.add('selected');
+                });
+            });
+            
+            // 加载问题
+            function loadQuestion(index) {
+                const question = testData[index];
+                questionText.textContent = question.question;
+                
+                // 更新选项
+                choices.forEach((choice, i) => {
+                    choice.textContent = `${String.fromCharCode(65 + i)}. ${question.options[i]}`;
+                    choice.dataset.choice = String.fromCharCode(65 + i);
+                    choice.classList.remove('selected');
+                });
+                
+                // 更新进度
+                progressText.textContent = `${index + 1}/${testData.length}`;
+            }
+            
+            // 显示结果
+            function showResults() {
+                testScreen.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                
+                // 计算分数
+                const correctAnswers = userAnswers.filter(answer => {
+                    return answer.answer === testData[answer.question].answer;
+                }).length;
+                
+                const score = Math.round((correctAnswers / testData.length) * 100);
+                document.querySelector('.score').textContent = `${score}%`;
+                document.querySelector('.progress').style.width = `${score}%`;
+                document.querySelector('.stat-value').textContent = correctAnswers;
+                document.querySelectorAll('.stat-value')[1].textContent = testData.length - correctAnswers;
+                
+                // 根据分数推荐级别
+                let recommendedLevel = "HSK 1";
+                if (score >= 90) recommendedLevel = "HSK 4";
+                else if (score >= 70) recommendedLevel = "HSK 3";
+                else if (score >= 50) recommendedLevel = "HSK 2";
+                document.querySelectorAll('.stat-value')[2].textContent = recommendedLevel;
+            }
+        });
+    </script>
+</body>
+</html>
